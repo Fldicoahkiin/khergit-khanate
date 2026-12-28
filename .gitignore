@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.blend1
+*.blend2
+_build_*.blend
+plan/*_debug.png
+# 大体积视频只放本地，不进仓库
+renders/演示片/
+*.mp4

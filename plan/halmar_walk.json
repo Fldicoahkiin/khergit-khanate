@@ -1,0 +1,121 @@
+{
+ "city": "Halmar",
+ "cells": 574849,
+ "reachable_m2": 66453,
+ "seconds": 13.1,
+ "targets": {
+  "城门·天马门": true,
+  "城门·日出门": true,
+  "城门·盐道门": true,
+  "公共·天马大市": true,
+  "公共·丝绸广场": true,
+  "公共·堡前马市": true,
+  "公共·柳池": true,
+  "公共·城内毡帐区": true,
+  "哈尔玛堡_0": true,
+  "怯薛值房_1": true,
+  "诺颜大帐_2": true,
+  "税库_3": true,
+  "河湾驿站_4": true,
+  "西域驿站_5": true,
+  "丝绸拱廊_6": true,
+  "香料拱廊_7": true,
+  "买卖马厩_8": true,
+  "骑兵营房_9": true,
+  "弓箭与甲仗库_10": true,
+  "市楼望塔_11": true,
+  "铁匠铺_12": true,
+  "铜器坊_13": true,
+  "制革坊_14": true,
+  "陶窑_15": true,
+  "大商宅邸_16": true,
+  "军粮仓_17": true,
+  "军粮仓_18": true,
+  "进入·河湾驿站内部": true,
+  "进入·西域驿站内部": true,
+  "进入·大商宅邸内部": true,
+  "主堡·一层大厅": true,
+  "主堡·宝座前": true,
+  "主堡·二层": true,
+  "主堡·三层起居": true,
+  "主堡·侧面挑廊": true,
+  "主堡·屋顶": true,
+  "汗王大帐·帐内": true
+ },
+ "gers_enterable": "12/12",
+ "gers_blocked": [],
+ "wallwalk_m2": 1981,
+ "wallwalk_coverage": "96%",
+ "inside_wall_cells": 0,
+ "leak_at": [],
+ "rooms_enterable": "385/395",
+ "rooms_blocked": [
+  [
+   29.7,
+   122.3,
+   16,
+   0
+  ],
+  [
+   34.5,
+   121.9,
+   16,
+   1
+  ],
+  [
+   117.6,
+   66.3,
+   30,
+   0
+  ],
+  [
+   113.7,
+   64.6,
+   30,
+   2
+  ],
+  [
+   29.3,
+   52.3,
+   36,
+   2
+  ],
+  [
+   36.7,
+   -112.6,
+   65,
+   3
+  ],
+  [
+   72.5,
+   40.6,
+   97,
+   1
+  ],
+  [
+   77.0,
+   39.9,
+   97,
+   3
+  ],
+  [
+   75.1,
+   43.8,
+   97,
+   4
+  ],
+  [
+   -67.6,
+   -10.5,
+   215,
+   0
+  ]
+ ],
+ "houses_enterable": "259/265",
+ "house_doors_reachable": "252/252",
+ "doors_blocked": [],
+ "street_points_reachable": "415/415",
+ "house_overlaps": 0,
+ "special_house_overlaps": 0,
+ "route_length_m": 534
+}

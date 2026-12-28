@@ -1,0 +1,124 @@
+{
+ "city": "Narra",
+ "cells": 514635,
+ "reachable_m2": 59492,
+ "seconds": 11.4,
+ "targets": {
+  "城门·砺石门": true,
+  "城门·牧道门": true,
+  "城门·垭口门": true,
+  "公共·校场市集": true,
+  "公共·军旗台": true,
+  "公共·军马市": true,
+  "公共·骑射场": true,
+  "公共·城内毡帐区": true,
+  "岩台主堡_0": true,
+  "怯薛值房_1": true,
+  "军储库_2": true,
+  "诺颜大帐_3": true,
+  "北骑营_4": true,
+  "南骑营_5": true,
+  "弓箭与甲仗库_6": true,
+  "军马厩_7": true,
+  "校场望塔_8": true,
+  "毛皮拱廊_9": true,
+  "蹄铁铺_10": true,
+  "铸刀坊_11": true,
+  "陶窑_12": true,
+  "制革坊_13": true,
+  "军粮仓_14": true,
+  "军粮仓_15": true,
+  "诺颜府邸_16": true,
+  "诺颜府邸_17": true,
+  "进入·诺颜府邸内部": true,
+  "主堡·一层大厅": true,
+  "主堡·宝座前": true,
+  "主堡·二层": true,
+  "主堡·三层起居": true,
+  "主堡·侧面挑廊": true,
+  "主堡·屋顶": true,
+  "汗王大帐·帐内": true
+ },
+ "gers_enterable": "16/16",
+ "gers_blocked": [],
+ "wallwalk_m2": 1824,
+ "wallwalk_coverage": "98%",
+ "inside_wall_cells": 0,
+ "leak_at": [],
+ "rooms_enterable": "320/331",
+ "rooms_blocked": [
+  [
+   100.2,
+   17.2,
+   27,
+   2
+  ],
+  [
+   62.0,
+   32.9,
+   46,
+   1
+  ],
+  [
+   53.1,
+   48.7,
+   54,
+   0
+  ],
+  [
+   45.0,
+   46.4,
+   54,
+   1
+  ],
+  [
+   46.8,
+   50.8,
+   54,
+   2
+  ],
+  [
+   10.6,
+   26.2,
+   63,
+   0
+  ],
+  [
+   14.2,
+   47.1,
+   67,
+   2
+  ],
+  [
+   -46.4,
+   41.2,
+   76,
+   1
+  ],
+  [
+   9.2,
+   -23.5,
+   113,
+   1
+  ],
+  [
+   -50.8,
+   125.3,
+   151,
+   1
+  ],
+  [
+   -42.1,
+   -47.7,
+   176,
+   3
+  ]
+ ],
+ "houses_enterable": "205/210",
+ "house_doors_reachable": "201/201",
+ "doors_blocked": [],
+ "street_points_reachable": "393/395",
+ "house_overlaps": 0,
+ "special_house_overlaps": 0,
+ "route_length_m": 451
+}
