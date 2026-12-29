@@ -27,6 +27,9 @@ for k, (a, b) in CAP['steps'].items(): im = new(); text(im, W/2, H*.875, a, F(SB
 im = new(150); n = CAP['stats']; cw = W/4
 for i, (a, b) in enumerate(n): x = cw*(i % 4+.5); y = H*(.40 if i < 4 else .68); text(im, x, y, a, F(CI, 190), WHITE, 2, 'm'); text(im, x, y+110*K, b, F(SB, 56), GOLD, 8, 'm')
 sv(im, 'stats')
+im = new(165); mk = CAP['making']; text(im, W/2, H*.27, '制作数据', F(SB, 92), GOLD, 26, 'm'); rule(im, W/2-190*K, W/2+190*K, H*.292)
+for i, (a, b) in enumerate(mk['items']): x = W/4*(i+.5); text(im, x, H*.53, a, F(CI, 200), WHITE, 2, 'm'); text(im, x, H*.53+118*K, b, F(SB, 54), GOLD, 5, 'm')
+text(im, W/2, H*.76, mk['note'], F(SR_, 42), (206, 200, 188), 3, 'm'); sv(im, 'making')
 im = Image.new('RGBA', (W, H), (0, 0, 0, 255)); text(im, W/2, H*.40, '库吉特汗国', F(BR, 300), WHITE, 26, 'm'); text(im, W/2, H*.49, '建模 · 材质 · 布光 · 渲染 · 剪辑 · 配乐', F(SB, 54), GOLD, 8, 'm'); text(im, W/2, H*.56, 'Claude Opus 5.6', F(CI, 104), WHITE, 10, 'm')
 for i, t in enumerate(CAP['credits']): text(im, W/2, H*.70+i*70*K, t, F(SR_, 42), (190, 184, 172), 4, 'm')
 sv(im, 'end'); print('TITLES', len(os.listdir(out)))

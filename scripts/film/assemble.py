@@ -8,7 +8,7 @@ E = [('T01', [('title', .6, 4.4), ('by', 4.7, 7.1)], 'dip', 'cut'), ('T02', [('c
  ('N01', [('city_narra', .6, 4.6)], 'dip', 'cut'), ('N02', [('cap_N02', .3, 3.)], 'cut', 'cut'), ('N03', [('cap_N03', .3, 3.4)], 'cut', 'cut'), ('N04', [('cap_N04', .3, 2.9)], 'cut', 'cut'), ('N06', [('cap_N06', .4, 3.4)], 'cut', 'cut'), ('N05', [('cap_N05', .3, 2.9)], 'cut', 'dip'),
  ('H01', [('city_halmar', .6, 4.4)], 'dip', 'cut'), ('H02', [('cap_H02', .3, 3.4)], 'cut', 'cut'), ('H03', [('cap_H03', .3, 3.1)], 'cut', 'cut'), ('H05', [('cap_H05', .3, 2.9)], 'cut', 'dip'),
  ('I01', [('city_ichamur', .6, 4.3)], 'dip', 'cut'), ('I03', [('cap_I03', .3, 3.1)], 'cut', 'cut'), ('I02', [('cap_I02', .3, 3.4)], 'cut', 'cut'), ('I05', [('cap_I05', .3, 2.9)], 'cut', 'cut'), ('I04', [('cap_I04', .3, 3.1)], 'cut', 'dip'),
- ('BREAK', [('step_wire', .3, 1.7), ('step_clay', 2.0, 3.4), ('step_final', 3.8, 5.6)], 'dip', 'cut'), ('Z01', [('step_kit', .5, 3.6)], 'cut', 'dip'), ('STATS', [('stats', .3, 5.2)], 'dip', 'dip'), ('END', [], 'dip', 'dip')]
+ ('BREAK', [('step_wire', .3, 1.7), ('step_clay', 2.0, 3.4), ('step_final', 3.8, 5.6)], 'dip', 'cut'), ('Z01', [('step_kit', .5, 3.6)], 'cut', 'dip'), ('STATS', [('stats', .3, 5.2)], 'dip', 'cut'), ('MAKING', [('making', .1, 6.0)], 'cut', 'dip'), ('END', [], 'dip', 'dip')]
 def reader(p):
     q = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', p, '-vf', f'scale={W}:{H}:flags=lanczos:in_color_matrix=bt709', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE, bufsize=W*H*3)
     while True:
@@ -29,15 +29,15 @@ def brk():      # 线框 → 素模 → 成品: 同一镜头三遍, 斜线扫过
         yield o
 def frames(k):
     if k == 'BREAK': yield from brk()
-    elif k == 'STATS':
+    elif k in ('STATS', 'MAKING'):
         z = np.asarray(Image.open(f'{TT}/stats_bg.jpg').resize((W, H), Image.LANCZOS)) if os.path.exists(f'{TT}/stats_bg.jpg') else np.zeros((H, W, 3), np.uint8)
-        for i in range(round(5.6*FPS)): yield z
+        for i in range(dur(k)): yield z
     elif k == 'END':
         z = np.asarray(Image.open(f'{TT}/end.png').convert('RGB').resize((W, H), Image.LANCZOS))
         for i in range(round(6.*FPS)): yield z
     else: yield from reader(f'{CL}/{k}.mp4')
-def dur(k): return round(5.6*FPS) if k == 'STATS' else 6*FPS if k == 'END' else int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f"{CL}/{'H04' if k == 'BREAK' else k}.mp4"], capture_output=True, text=True).stdout.strip().split(',')[0])
-E = [e for e in E if e[0] in ('STATS', 'END') or os.path.exists(f"{CL}/{'H04_wire' if e[0] == 'BREAK' else e[0]}.mp4")]; D = [dur(e[0]) for e in E]; S = np.r_[0, np.cumsum(D)]/FPS; tot = float(S[-1]); at = {e[0]: float(S[i]) for i, e in enumerate(E)}; mk = [at.get(k) for k in ('T01', 'N01', 'H01', 'I01', 'BREAK', 'STATS')]; mk = [round(m, 2) for m in mk if m is not None]; print('TIMELINE', round(tot, 1), 's', mk, flush=True)
+def dur(k): return round(5.6*FPS) if k == 'STATS' else round(6.4*FPS) if k == 'MAKING' else 6*FPS if k == 'END' else int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f"{CL}/{'H04' if k == 'BREAK' else k}.mp4"], capture_output=True, text=True).stdout.strip().split(',')[0])
+E = [e for e in E if e[0] in ('STATS', 'MAKING', 'END') or os.path.exists(f"{CL}/{'H04_wire' if e[0] == 'BREAK' else e[0]}.mp4")]; D = [dur(e[0]) for e in E]; S = np.r_[0, np.cumsum(D)]/FPS; tot = float(S[-1]); at = {e[0]: float(S[i]) for i, e in enumerate(E)}; mk = [at.get(k) for k in ('T01', 'N01', 'H01', 'I01', 'BREAK', 'STATS')]; mk = [round(m, 2) for m in mk if m is not None]; print('TIMELINE', round(tot, 1), 's', mk, flush=True)
 wav = OUT+'.wav'; subprocess.run([sys.executable, HERE+'/music.py', wav, str(round(tot, 3)), ','.join(map(str, mk))], check=True)
 enc = ['-c:v', 'libx265', '-x265-params', 'log-level=error', '-preset', 'medium', '-crf', CRF, '-pix_fmt', 'yuv420p10le', '-tag:v', 'hvc1'] if H > 1200 else ['-c:v', 'libx264', '-preset', 'slow', '-crf', CRF, '-pix_fmt', 'yuv420p']
 P = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', wav, '-vf', 'scale=out_color_matrix=bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', *enc, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', '48000', '-c:a', 'aac', '-b:a', '320k', '-shortest', '-movflags', '+faststart', '-map_metadata', '-1', OUT], stdin=subprocess.PIPE)
